@@ -1,0 +1,15 @@
+C:\Users\RAJESH\Downloads\coffee-ordering-and-management-platform-main\coffee-ordering-and-management-platform-main\coffee-platform\backend\src\main\java\com\cafeconnect\service\CustomUserDetailsService.java
+C:\Users\RAJESH\Downloads\coffee-ordering-and-management-platform-main\coffee-ordering-and-management-platform-main\coffee-platform\backend\src\main\java\com\cafeconnect\config\WebConfig.java
+C:\Users\RAJESH\Downloads\coffee-ordering-and-management-platform-main\coffee-ordering-and-management-platform-main\coffee-platform\backend\src\main\java\com\cafeconnect\controller\AuthController.java
+C:\Users\RAJESH\Downloads\coffee-ordering-and-management-platform-main\coffee-ordering-and-management-platform-main\coffee-platform\backend\src\main\java\com\cafeconnect\dto\RegisterRequest.java
+C:\Users\RAJESH\Downloads\coffee-ordering-and-management-platform-main\coffee-ordering-and-management-platform-main\coffee-platform\backend\src\main\java\com\cafeconnect\entity\User.java
+C:\Users\RAJESH\Downloads\coffee-ordering-and-management-platform-main\coffee-ordering-and-management-platform-main\coffee-platform\backend\src\main\java\com\cafeconnect\dto\LoginRequest.java
+C:\Users\RAJESH\Downloads\coffee-ordering-and-management-platform-main\coffee-ordering-and-management-platform-main\coffee-platform\backend\src\main\java\com\cafeconnect\service\JwtService.java
+C:\Users\RAJESH\Downloads\coffee-ordering-and-management-platform-main\coffee-ordering-and-management-platform-main\coffee-platform\backend\src\main\java\com\cafeconnect\repository\UserRepository.java
+C:\Users\RAJESH\Downloads\coffee-ordering-and-management-platform-main\coffee-ordering-and-management-platform-main\coffee-platform\backend\src\main\java\com\cafeconnect\dto\AuthResponse.java
+C:\Users\RAJESH\Downloads\coffee-ordering-and-management-platform-main\coffee-ordering-and-management-platform-main\coffee-platform\backend\src\main\java\com\cafeconnect\CoffeePlatformApplication.java
+C:\Users\RAJESH\Downloads\coffee-ordering-and-management-platform-main\coffee-ordering-and-management-platform-main\coffee-platform\backend\src\main\java\com\cafeconnect\security\JwtAuthenticationFilter.java
+C:\Users\RAJESH\Downloads\coffee-ordering-and-management-platform-main\coffee-ordering-and-management-platform-main\coffee-platform\backend\src\main\java\com\cafeconnect\config\SecurityConfig.java
+C:\Users\RAJESH\Downloads\coffee-ordering-and-management-platform-main\coffee-ordering-and-management-platform-main\coffee-platform\backend\src\main\java\com\cafeconnect\dto\ForgotPasswordRequest.java
+C:\Users\RAJESH\Downloads\coffee-ordering-and-management-platform-main\coffee-ordering-and-management-platform-main\coffee-platform\backend\src\main\java\com\cafeconnect\service\AuthService.java
+C:\Users\RAJESH\Downloads\coffee-ordering-and-management-platform-main\coffee-ordering-and-management-platform-main\coffee-platform\backend\src\main\java\com\cafeconnect\dto\ResetPasswordRequest.java
