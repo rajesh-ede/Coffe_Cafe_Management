@@ -16,7 +16,7 @@ import {
   clearCurrentCafeId,
 } from "../../utils/session";
 
-import "./CafeownerDashboard.css";
+import "./CafeOwnerDashboard.css";
 
 const CafeOwnerDashboard = () => {
   const [activeTab, setActiveTab] = useState("dashboard");
