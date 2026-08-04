@@ -902,7 +902,7 @@ const WaiterDashboard = () => {
       style={{
         paddingLeft: '250px',
         backgroundImage:
-          'url(\"https://static.vecteezy.com/system/resources/previews/023/010/450/non_2x/the-cup-of-latte-coffee-with-heart-shaped-latte-art-and-ai-generated-free-photo.jpg\")',
+          'url("https://static.vecteezy.com/system/resources/previews/023/010/450/non_2x/the-cup-of-latte-coffee-with-heart-shaped-latte-art-and-ai-generated-free-photo.jpg")',
         backgroundPosition: 'center',
         backgroundSize: 'cover',
         backgroundRepeat: 'no-repeat',
@@ -2883,4 +2883,3 @@ export default WaiterDashboard;
 // // };
 
 // // export default WaiterDashboard;
-

@@ -41,6 +41,9 @@ public class User {
     @Column(nullable = false)
     private String password;
 
+    @Column(nullable = false)
+    private String status = "APPROVED";
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Role role;
@@ -71,7 +74,8 @@ public class User {
         CUSTOMER,
         CAFE_OWNER,
         CHEF,
-        WAITER
+        WAITER,
+        ADMIN
     }
 
     @PreUpdate
@@ -97,6 +101,8 @@ public class User {
 
     public String getPassword() { return password; }
     public void setPassword(String password) { this.password = password; }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
 
     public Role getRole() { return role; }
     public void setRole(Role role) { this.role = role; }

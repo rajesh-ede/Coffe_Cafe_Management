@@ -7,6 +7,9 @@ import com.cafeconnect.dto.RegisterRequest;
 import com.cafeconnect.dto.ResetPasswordRequest;
 import com.cafeconnect.entity.User;
 import com.cafeconnect.repository.UserRepository;
+import com.cafeconnect.entity.PlatformRecord;
+import com.cafeconnect.repository.PlatformRecordRepository;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -20,13 +23,17 @@ public class AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final PlatformRecordRepository platformRecords;
+    private final ObjectMapper objectMapper;
     private final Map<String, String> passwordResetOtps = new ConcurrentHashMap<>();
     public AuthService(UserRepository userRepository,
                        PasswordEncoder passwordEncoder,
-                       JwtService jwtService) {
+                       JwtService jwtService, PlatformRecordRepository platformRecords, ObjectMapper objectMapper) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.platformRecords = platformRecords;
+        this.objectMapper = objectMapper;
     }
 
     public AuthResponse register(RegisterRequest request) {
@@ -55,16 +62,30 @@ public class AuthService {
         }
 
         user = userRepository.save(user);
+        if (user.getRole() == User.Role.CAFE_OWNER && user.getCafeName() != null && !user.getCafeName().isBlank()) {
+            PlatformRecord cafe = new PlatformRecord();
+            cafe.setType("cafe");
+            cafe.setUserId(String.valueOf(user.getId()));
+            try {
+                cafe.setPayload(objectMapper.writeValueAsString(Map.of("name", user.getCafeName(), "address", user.getCafeAddress(), "ownerId", user.getId())));
+                cafe = platformRecords.save(cafe);
+                user.setCafeId(String.valueOf(cafe.getId()));
+                userRepository.save(user);
+            } catch (Exception e) { throw new IllegalStateException("Could not create cafe", e); }
+        }
 
         String token = jwtService.generateToken(user.getEmail());
-        return new AuthResponse(token, user.getId(), user.getEmail(),
-                user.getFirstName(), user.getLastName(), user.getRole().name());
+        return response(token, user);
     }
 
     public AuthResponse login(LoginRequest request) {
         String normalizedEmail = request.getEmail().toLowerCase().trim();
         User user = userRepository.findByEmail(normalizedEmail)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new RuntimeException("No account is registered with this email address."));
+
+        if ("REJECTED".equalsIgnoreCase(user.getStatus())) {
+            throw new RuntimeException("Account access has been declined");
+        }
 
         String rawPassword = request.getPassword();
         String storedPassword = user.getPassword();
@@ -82,14 +103,19 @@ public class AuthService {
         }
 
         String token = jwtService.generateToken(normalizedEmail);
-        return new AuthResponse(token, user.getId(), user.getEmail(),
-                user.getFirstName(), user.getLastName(), user.getRole().name());
+        return response(token, user);
+    }
+
+    private AuthResponse response(String token, User user) {
+        AuthResponse response = new AuthResponse(token, user.getId(), user.getEmail(), user.getFirstName(), user.getLastName(), user.getRole().name());
+        response.setPhone(user.getPhone()); response.setCafeId(user.getCafeId()); response.setCafeName(user.getCafeName());
+        return response;
     }
 
     public void forgotPassword(ForgotPasswordRequest request) {
         String normalizedEmail = request.getEmail().toLowerCase().trim();
         User user = userRepository.findByEmail(normalizedEmail)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new RuntimeException("No account is registered with this email address."));
 
         String otp = String.format("%06d", new Random().nextInt(1_000_000));
         passwordResetOtps.put(normalizedEmail, otp);
@@ -100,7 +126,7 @@ public class AuthService {
     public void resetPassword(ResetPasswordRequest request) {
         String normalizedEmail = request.getEmail().toLowerCase().trim();
         User user = userRepository.findByEmail(normalizedEmail)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new RuntimeException("No account is registered with this email address."));
 
         String expectedOtp = passwordResetOtps.get(normalizedEmail);
         if (expectedOtp == null || !expectedOtp.equals(request.getOtp())) {

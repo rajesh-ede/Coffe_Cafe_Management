@@ -197,10 +197,13 @@ const AdminDashboard = () => {
       if (!user.createdAt) return;
       const date = new Date(user.createdAt);
       if (Number.isNaN(date.getTime())) return;
-      const key = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      const key = date.toISOString().slice(0, 10);
       buckets.set(key, (buckets.get(key) || 0) + 1);
     });
-    return Array.from(buckets.entries()).map(([name, count]) => ({ name, count })).slice(-7);
+    return Array.from(buckets.entries())
+      .sort(([left], [right]) => left.localeCompare(right))
+      .slice(-7)
+      .map(([key, count]) => ({ name: new Date(`${key}T00:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), count }));
   }, [users]);
 
   const cafeCityData = useMemo(() => {

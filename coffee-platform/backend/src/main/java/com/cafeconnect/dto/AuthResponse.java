@@ -9,6 +9,9 @@ public class AuthResponse {
     private String firstName;
     private String lastName;
     private String role;
+    private String phone;
+    private String cafeId;
+    private String cafeName;
 
     public AuthResponse() {}
 
@@ -41,4 +44,10 @@ public class AuthResponse {
 
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+    public String getCafeId() { return cafeId; }
+    public void setCafeId(String cafeId) { this.cafeId = cafeId; }
+    public String getCafeName() { return cafeName; }
+    public void setCafeName(String cafeName) { this.cafeName = cafeName; }
 }

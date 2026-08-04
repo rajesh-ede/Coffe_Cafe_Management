@@ -7,6 +7,8 @@ function ResetPasswordPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const successMessage = location.state?.message || "";
+  const [message, setMessage] = useState(successMessage);
+  const [error, setError] = useState("");
 
   const [formData, setFormData] = useState({
     email: "",
@@ -37,7 +39,8 @@ function ResetPasswordPage() {
     e.preventDefault();
 
     if (formData.newPassword !== formData.confirmPassword) {
-      alert("Passwords do not match");
+      setError("Passwords do not match.");
+      setMessage("");
       return;
     }
 
@@ -52,19 +55,22 @@ function ResetPasswordPage() {
         })
       });
 
-      const data = await response.text();
+      const data = await response.json().catch(() => ({}));
 
       if (!response.ok) {
-        alert(data);
+        setError(data.error || "We could not reset your password. Check the OTP and try again.");
+        setMessage("");
         return;
       }
 
-      alert("Password reset successful!");
-      navigate("/login");
+      setMessage("Password reset successfully. Redirecting you to login...");
+      setError("");
+      window.setTimeout(() => navigate("/login"), 1200);
 
     } catch (error) {
       console.error(error);
-      alert("Server error");
+      setError("The service is unavailable right now. Please try again in a moment.");
+      setMessage("");
     }
   };
 
@@ -73,7 +79,8 @@ function ResetPasswordPage() {
       <div className="reset-card">
         <h2>Reset Password</h2>
 
-        {successMessage && <p>{successMessage}</p>}
+        {message && <p className="success-message">{message}</p>}
+        {error && <p className="error-message" role="alert">{error}</p>}
 
         <form onSubmit={handleSubmit}>
 

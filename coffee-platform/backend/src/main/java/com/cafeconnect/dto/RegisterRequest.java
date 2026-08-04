@@ -26,7 +26,7 @@ public class RegisterRequest {
     private String password;
 
     @NotBlank(message = "Role is required")
-    @Pattern(regexp = "CUSTOMER|CAFE_OWNER|CHEF|WAITER|customer|cafe_owner|chef|waiter")
+    @Pattern(regexp = "CUSTOMER|CAFE_OWNER|CHEF|WAITER|ADMIN|customer|cafe_owner|chef|waiter|admin")
     private String role;
 
     private LocalDate dateOfBirth;

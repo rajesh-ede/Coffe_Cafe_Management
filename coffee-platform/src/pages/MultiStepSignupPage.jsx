@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import { authApi } from '../services/api';
+import { clearCurrentCafeId, setAuthToken, setCurrentCafeId, setCurrentUser } from '../utils/session';
 import './MultiStepSignupPage.css';
 
 const MultiStepSignupPage = () => {
@@ -53,6 +54,8 @@ const MultiStepSignupPage = () => {
     state: '',
     pincode: '',
     country: 'India'
+    ,password: ''
+    ,confirmPassword: ''
   });
 
   const [errors, setErrors] = useState({});
@@ -176,6 +179,9 @@ const MultiStepSignupPage = () => {
     if (step === 4) {
       if (!formData.idProofType) newErrors.idProofType = 'ID proof type is required';
       if (!formData.idProofNumber.trim()) newErrors.idProofNumber = 'ID proof number is required';
+      if (!formData.password) newErrors.password = 'Password is required';
+      else if (formData.password.length < 8) newErrors.password = 'Password must be at least 8 characters';
+      if (formData.password !== formData.confirmPassword) newErrors.confirmPassword = 'Passwords do not match';
       if (!formData.governmentIdProof) newErrors.governmentIdProof = 'Government ID proof document is required';
       if (!formData.address.trim()) newErrors.address = 'Address is required';
       if (!formData.city.trim()) newErrors.city = 'City is required';
@@ -279,6 +285,7 @@ const MultiStepSignupPage = () => {
         lastName: formData.lastName,
         email: formData.email.trim(),
         phone: formData.phone.replace(/[^0-9]/g, '').slice(-10),
+        password: formData.password,
         role: roleValue.toUpperCase().replace('-', '_'),
         dateOfBirth: formData.dateOfBirth || null,
         gender: formData.gender || null,
@@ -301,14 +308,11 @@ const MultiStepSignupPage = () => {
         country: formData.country || 'India',
       };
        console.log(registerData);
-      await authApi.register(registerData);
-
-      navigate('/reset-password', {
-        state: {
-          email: formData.email.trim(),
-          message: 'Registration submitted successfully. Your request is now pending admin approval. Once approved, check your email for the OTP and complete password setup here.'
-        }
-      });
+      const { data } = await authApi.register(registerData);
+      setAuthToken(data.token);
+      setCurrentUser({ id: data.id, email: data.email, firstName: data.firstName, lastName: data.lastName, phone: data.phone, role: data.role, cafeId: data.cafeId ?? null, cafeName: data.cafeName ?? null });
+      if (data.cafeId) setCurrentCafeId(data.cafeId); else clearCurrentCafeId();
+      navigate(`/dashboard/${data.role.toLowerCase()}`, { replace: true });
 
     } catch (error) {
       const message = error.response?.data?.message || error.response?.data?.error || 'Registration failed. Please try again.';
@@ -890,6 +894,18 @@ const MultiStepSignupPage = () => {
                       onChange={handleChange}
                       disabled
                     />
+                  </div>
+                </div>
+                <div className="form-row">
+                  <div className="form-group">
+                    <label htmlFor="password">Password *</label>
+                    <input type="password" id="password" name="password" autoComplete="new-password" value={formData.password} onChange={handleChange} className={errors.password ? 'error' : ''} />
+                    {errors.password && <span className="error-message">{errors.password}</span>}
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="confirmPassword">Confirm Password *</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" autoComplete="new-password" value={formData.confirmPassword} onChange={handleChange} className={errors.confirmPassword ? 'error' : ''} />
+                    {errors.confirmPassword && <span className="error-message">{errors.confirmPassword}</span>}
                   </div>
                 </div>
               </div>

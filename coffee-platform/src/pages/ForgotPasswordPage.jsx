@@ -14,16 +14,22 @@ const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const normalizedEmail = email.trim().toLowerCase();
+    if (!/^\S+@\S+\.\S+$/.test(normalizedEmail)) {
+      setError("Enter a valid email address.");
+      setMessage("");
+      return;
+    }
 
     try {
       const res = await fetch("http://localhost:8080/api/auth/forgot-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email: normalizedEmail }),
       });
 
       if (res.ok) {
-        setMessage("Password reset link has been sent to your email.");
+        setMessage("OTP generated. Enter the six-digit code and choose a new password.");
         setError("");
         setStep(2);
       } else {
@@ -187,5 +193,4 @@ export default ForgotPassword;
 // };
 
 // export default ForgotPasswordPage;
-
 

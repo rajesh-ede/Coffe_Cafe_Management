@@ -111,7 +111,7 @@ const CustomerProfile = () => {
   const filteredCafes = useMemo(
     () =>
       cafes.filter((c) =>
-        (c.cafeName?.toLowerCase() || "").includes(searchTerm.toLowerCase()) ||
+        (c.cafeName?.toLowerCase() || c.name?.toLowerCase() || "").includes(searchTerm.toLowerCase()) ||
         (c.address?.toLowerCase() || "").includes(searchTerm.toLowerCase()) ||
         (c.city?.toLowerCase() || "").includes(searchTerm.toLowerCase())
       ),
@@ -666,7 +666,6 @@ export default CustomerProfile;
 // };
 
 // export default CustomerProfile;
-
 
 
 

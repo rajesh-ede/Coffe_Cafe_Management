@@ -16,7 +16,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: create-drop
-    show-sql: true
+    show-sql: false
     properties:
       hibernate:
         format_sql: true
@@ -35,3 +35,8 @@ jwt:
 # CORS - Allow React dev server
 cors:
   allowed-origins: http://localhost:5173,http://localhost:3000,http://127.0.0.1:5173
+
+logging:
+  level:
+    org.hibernate.SQL: WARN
+    org.springframework.web: INFO
